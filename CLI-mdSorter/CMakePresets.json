@@ -1,0 +1,121 @@
+{
+	"version": 11, "$comment" : "Use up to date CMake and CMakePresets.json versions!",
+	"cmakeMinimumRequired": {
+		"major": 4,
+		"minor": 3,
+		"patch": 1
+	},
+	"configurePresets": [
+		{
+			"name": "x64-Windows-Debug",
+			"displayName": "x64-Windows-Debug",
+			"description": "The standard cmake config for building the x64 Windows debug build",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"binaryDir": "${sourceDir}/out/build/x64-Win-Debug/",
+			"toolchainFile": "Build/CMake Toolchain Files/x64_win_toolchain.cmake",
+			"trace": {
+				"mode": "off"
+			},
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"CMAKE_C_STANDARD": "23",
+				"CMAKE_SYSTEM_NAME": "Windows"
+			}
+		},
+		{
+			"name": "x64-Windows-Release",
+			"displayName": "x64-Windows-Release",
+			"description": "The standard cmake config for building the x64 Windows release build",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"binaryDir": "${sourceDir}/out/build/x64-Win-Release/",
+			"toolchainFile": "Build/CMake Toolchain Files/x64_win_toolchain.cmake",
+			"trace": {
+				"mode": "off"
+			},
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_C_STANDARD": "23",
+				"CMAKE_SYSTEM_NAME": "Windows"
+			}
+		},
+
+		{
+			"$comment": "Might want to separate Linux into Arch and Debian later. And also we need to find a way to specify the target CPU architecture on Linux, since Visual Studio which allows specification is only available on Windows",
+			"name": "Linux-Debug",
+			"displayName": "Linux-Debug",
+			"description": "The standard cmake config for building the Linux debug build",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/out/build/Linux-Debug/",
+			"toolchainFile": "Build/CMake Toolchain Files/linux_toolchain.cmake",
+			"trace": {
+				"mode": "off"
+			},
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"CMAKE_C_STANDARD": "23",
+				"CMAKE_SYSTEM_NAME": "Linux",
+				"CMAKE_C_COMPILER": "clang"
+			}
+		},
+		{
+			"$comment": "Might want to separate Linux into Arch and Debian later. And also we need to find a way to specify the target CPU architecture on Linux, since VS is only available on Windows",
+			"name": "Linux-Release",
+			"displayName": "Linux-Release",
+			"description": "The standard cmake config for building the Linux release build",
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/out/build/Linux-Release/",
+			"toolchainFile": "Build/CMake Toolchain Files/linux_toolchain.cmake",
+			"trace": {
+				"mode": "off"
+			},
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_C_STANDARD": "23",
+				"CMAKE_SYSTEM_NAME": "Linux",
+				"CMAKE_C_COMPILER": "clang"
+			}
+		}
+	],
+
+	"buildPresets": [
+		{
+			"name": "x64-Windows-Debug",
+			"displayName": "x64-Windows-Debug",
+			"configurePreset": "x64-Windows-Debug",
+			"description": "The standard build config for build the x64 Windows debug build",
+			"verbose": true,
+			"$comment": "Since threads don't seem to be dynamically adjustable the value for jobs is set very high to ensure generally good usage of all threads on the CPU",
+			"jobs": 36
+		},
+		{
+			"name": "x64-Windows-Release",
+			"displayName": "x64-Windows-Release",
+			"configurePreset": "x64-Windows-Release",
+			"description": "The standard build config for build the x64 Windows release build",
+			"verbose": true,
+			"$comment": "Since threads don't seem to be dynamically adjustable the value for jobs is set very high to ensure generally good usage of all threads on the CPU",
+			"jobs": 36
+		},
+
+		{
+			"name": "Linux-Debug",
+			"displayName": "Linux-Debug",
+			"configurePreset": "Linux-Debug",
+			"description": "The standard build config for build the Linux debug build",
+			"verbose": true,
+			"$comment": "Since threads don't seem to be dynamically adjustable the value for jobs is set very high to ensure generally good usage of all threads on the CPU",
+			"jobs": 36
+		},
+		{
+			"name": "Linux-Release",
+			"displayName": "Linux-Release",
+			"configurePreset": "Linux-Release",
+			"description": "The standard build config for build the Linux release build",
+			"verbose": true,
+			"$comment": "Since threads don't seem to be dynamically adjustable the value for jobs is set very high to ensure generally good usage of all threads on the CPU",
+			"jobs": 36
+		}
+	]
+}
